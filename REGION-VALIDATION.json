@@ -1,0 +1,47 @@
+{
+  "revision": "region-portability-1",
+  "prepared_date": "2026-12-01",
+  "package": "saudi-alz-azuredevops-hub-spoke-nva",
+  "terraform_cli": "1.14.9",
+  "alz_powershell": "7.1.5",
+  "region_launcher_cases": 21,
+  "existing_launcher_cases": 12,
+  "terraform_validate": true,
+  "mocked_starter_policy_regions": [
+    "uaenorth",
+    "northeurope"
+  ],
+  "default_runtime_configuration_semantically_equal": true,
+  "bootstrap_policy_library_and_module_sources_byte_identical": true,
+  "original_package_files_unchanged": true,
+  "word_schema_validation": "All ten revised Word guides passed Open XML validation; desktop Word opening not reverified.",
+  "scope": "Offline launcher tests, stubbed bootstrap invocation, actual pinned starter configuration with mocked Azure providers; no Azure apply.",
+  "region_examples_tested": [
+    {
+      "bootstrap": "uaenorth",
+      "policy_identity": "uaenorth"
+    },
+    {
+      "bootstrap": "westeurope",
+      "policy_identity": "uaenorth"
+    },
+    {
+      "bootstrap": "uaenorth",
+      "policy_identity": "northeurope"
+    },
+    {
+      "bootstrap": "westeurope",
+      "policy_identity": "northeurope"
+    },
+    {
+      "bootstrap": "eastus2",
+      "policy_identity": "eastus2"
+    }
+  ],
+  "publication": "In-place public repository update; original local archives preserved. No Azure deployment or live alternative-region verification performed.",
+  "live_region_support_verified": false,
+  "production_readiness": false,
+  "security_scan": "Not performed; no security certification claimed.",
+  "existing_environments": "No automatic relocation. Preserve backend/state/output; separately review bootstrap migration or policy-identity replacement impact.",
+  "publication_date": "2026-12-06"
+}

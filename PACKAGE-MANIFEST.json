@@ -64,5 +64,21 @@
     "file_change_register": "docs/FILE-CHANGES.md",
     "runtime_configuration": "unchanged from source archive",
     "inactive_candidate_files_omitted": []
+  },
+  "region_portability_revision": {
+    "revision": 1,
+    "prepared_date": "2026-12-01",
+    "publication": "Published in place on the existing public repository main branch; repository and Code Download ZIP URLs unchanged",
+    "bootstrap_input": "config/inputs.yaml:bootstrap_location",
+    "policy_identity_input": "config/platform-landing-zone.tfvars:management_group_settings.location",
+    "defaults": {
+      "bootstrap": "uaenorth",
+      "policy_identity": "uaenorth",
+      "workload": "saudiarabiaeast"
+    },
+    "guide": "docs/REGION-SELECTION.md",
+    "validation": "REGION-VALIDATION.json; older reports are historical evidence",
+    "existing_deployment": "explicit migration and plan review required; no automatic move",
+    "publication_date": "2026-12-06"
   }
 }

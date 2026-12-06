@@ -1,8 +1,9 @@
 ---
 # CUSTOMER INPUT: Replace <...> values, except the two literal PAT placeholders.
 # Reduced Saudi NVA-ready profile; not a complete production landing-zone baseline.
-# Entire bootstrap (state, ACR, ACI agents, networking and pipeline identities) is
-# in UAE North. Obtain approval; platform resources remain in Saudi Arabia East.
+# CUSTOMER INPUT: Choose the region for bootstrap state, ACR, ACI agents, networking
+# and pipeline identities; uaenorth is an editable default, not a requirement.
+# Choose policy identity location independently in platform-landing-zone.tfvars; workloads stay Saudi.
 bootstrap_location: "uaenorth"
 root_parent_management_group_id: "<parent-management-group-id>"
 subscription_ids:

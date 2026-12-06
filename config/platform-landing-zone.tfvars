@@ -172,9 +172,9 @@ management_group_settings = {
   # with the name value specified below.
   # CUSTOMER INPUT: If supplying a renamed architecture, update this and the library architecture name together.
   architecture_name = "alz_custom"
-  # CUSTOMER INPUT (approval required): Obtain explicit approval for policy identities outside Saudi Arabia.
-  # This is not the workload resource region; do not change it back without resolving the identity failure.
-  # SAUDI TEST: Saudi policy identity creation failed; UAE North is the approved identity-only exception.
+  # CUSTOMER INPUT: Choose the policy assignment/managed identity region independently of bootstrap_location.
+  # uaenorth is an editable default, not a requirement; confirm regional support and customer approval.
+  # Keep policy-created resource locations below tied to the Saudi starter region.
   location           = "uaenorth"
   parent_resource_id = "$${root_parent_management_group_id}"
   policy_default_values = {

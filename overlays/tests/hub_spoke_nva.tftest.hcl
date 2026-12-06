@@ -84,13 +84,13 @@ run "hub_spoke_nva_ready" {
 
   assert {
     condition = (
-      module.config.outputs.management_group_settings.location == "uaenorth" &&
+      module.config.outputs.management_group_settings.location == var.management_group_settings.location &&
       jsondecode(local.policy_default_values.resource_group_location).value == "saudiarabiaeast" &&
       jsondecode(local.policy_default_values.private_dns_zone_region).value == "saudiarabiaeast" &&
       !var.management_resources_enabled &&
       length(module.management_resources) == 0
     )
-    error_message = "The shared Saudi/UAE policy and reduced-monitoring choices changed."
+    error_message = "The selected policy identity region, Saudi policy resource locations or monitoring choices changed."
   }
 
   assert {

@@ -1,3 +1,16 @@
+## Download and choose regions
+
+Use **Code → Download ZIP** on this repository, extract the archive, and work from its extracted root. The ZIP is the complete package; no release, alternate repository or additional package download is required.
+
+Choose `bootstrap_location` in `config\inputs.yaml` and independently choose `management_group_settings.location` in `config\platform-landing-zone.tfvars`. UAE North is the editable default, not a restriction. Workload resources remain in Saudi Arabia East. Read [region selection](docs/REGION-SELECTION.md) and the included Word guide before deployment. Confirm regional service availability, quota and customer approvals; offline checks are not a deployment guarantee.
+
+This **6 December 2026 update** preserves the existing repository URL and Download ZIP path. It changes launcher/validation region restrictions and documentation, not the deployment module sources or default runtime inputs. Do not move an existing bootstrap backend or state by simply changing regions.
+
+> **Region-portability revision:** Bootstrap and policy identity regions are now
+> independent customer inputs. UAE North is only the retained default.
+> Read [region selection and existing-state cautions](docs/REGION-SELECTION.md)
+> before the historical instructions below. No automatic migration or live region validation is implied.
+
 # Azure DevOps hub-spoke NVA-ready
 
 Azure DevOps hub-spoke NVA-ready: **Locally validated; end-to-end verification pending** as of 22 November 2026.

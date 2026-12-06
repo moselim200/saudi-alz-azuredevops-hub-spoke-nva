@@ -1,3 +1,8 @@
+> **Region-portability revision:** Bootstrap and policy identity regions are now
+> independent customer inputs. UAE North is only the retained default.
+> Read [region selection and existing-state cautions](REGION-SELECTION.md)
+> before the historical instructions below. No automatic migration or live region validation is implied.
+
 # Publication status
 
 Azure DevOps hub-spoke NVA-ready: **Locally validated; end-to-end verification pending** as of 22 November 2026.

@@ -82,9 +82,25 @@ if ($settings.iac_type -ne "terraform" -or $settings.bootstrap_module_name -ne "
     $settings.starter_module_version -ne "v17.7.0" -or $settings.terraform_version -ne "1.14.9") {
   throw "The starter/tool pins differ from the tested package. Revalidate before changing this profile."
 }
-if ($settings.bootstrap_location -ne "uaenorth" -or $settings.use_self_hosted_agents -ne $true -or
+if ($settings.bootstrap_location -isnot [string] -or
+    $settings.bootstrap_location -cnotmatch '^[a-z][a-z0-9]+$') {
+  throw "Set bootstrap_location to a canonical Azure region name, for example uaenorth or westeurope."
+}
+foreach ($key in @("ALZ_bootstrap_location", "TF_VAR_azure_location")) {
+  $override = [Environment]::GetEnvironmentVariable($key)
+  if ($null -ne $override -and $override -ne $settings.bootstrap_location) {
+    throw "Remove conflicting $key; select bootstrap_location in config\inputs.yaml."
+  }
+}
+foreach ($key in @("ALZ_management_group_settings", "TF_VAR_management_group_settings")) {
+  if ($null -ne [Environment]::GetEnvironmentVariable($key)) {
+    throw "Remove $key; select policy identity location in config\platform-landing-zone.tfvars."
+  }
+}
+
+if ($settings.use_self_hosted_agents -ne $true -or
     $settings.use_private_networking -ne $true -or $settings.allow_storage_access_from_my_ip -ne $false) {
-  throw "This package represents the UAE private-agent profile. Review a different design separately."
+  throw "This package represents the private-agent profile. Review a different design separately."
 }
 
 foreach ($path in @($bootstrapPath, $platformPath, (Join-Path $root "checks\main.tf")) + $additionalFiles) {
@@ -141,6 +157,16 @@ if ($contractErrors.Count -gt 0) {
   throw ("Hub-spoke NVA-ready profile check failed: " + ($contractErrors -join "; "))
 }
 
+$regionJson = 'jsonencode({errors=local.region_selection_errors,policy_identity_location=var.management_group_settings.location})' |
+  & $terraform "-chdir=$(Join-Path $root 'checks')" console -no-color "-var-file=$platformPath"
+if ($LASTEXITCODE -ne 0) { throw "Cannot evaluate the customer-selected policy identity location." }
+$regionSelection = ($regionJson | ConvertFrom-Json) | ConvertFrom-Json
+if (@($regionSelection.errors).Count -gt 0) {
+  throw ("Region selection failed: " + ($regionSelection.errors -join "; "))
+}
+Write-Output "Bootstrap region: $($settings.bootstrap_location); policy identity region: $($regionSelection.policy_identity_location); workloads: saudiarabiaeast."
+Write-Output "Region syntax is checked offline; service availability, subscription access and quota must be verified before deployment."
+
 Write-Output "Local customer-input, hub-spoke NVA-ready profile, DNS wiring, template-guard and Terraform-format checks passed."
 Write-Output "These offline checks do not verify Azure/Azure DevOps permissions, IPAM, regional capacity or production readiness."
 if ($CheckOnly) { return }
@@ -152,7 +178,7 @@ foreach ($key in @("azure_devops_personal_access_token", "azure_devops_agents_pe
   }
 }
 
-$profile = "Saudi hub-spoke NVA-ready networking, no NVA appliance or workload spokes; UAE state/agents/policy identities; monitoring/Firewall/Resolver/DDoS/gateways omitted. Do not send traffic to the sample next hop before vendor integration. Azure DevOps creates or references the selected project and separate repositories. Review customer approvals, agent/pipeline authorization and environment approvals, IPAM, RBAC and naming first."
+$profile = "Saudi hub-spoke NVA-ready networking, no NVA appliance or workload spokes; bootstrap region $($settings.bootstrap_location), policy identity region $($regionSelection.policy_identity_location); monitoring/Firewall/Resolver/DDoS/gateways omitted. Do not send traffic to the sample next hop before vendor integration. Azure DevOps creates or references the selected project and separate repositories. Review customer approvals, agent/pipeline authorization and environment approvals, IPAM, RBAC and naming first."
 if (-not $PSCmdlet.ShouldProcess($profile, "Run the official ALZ bootstrap with this reviewed customer profile")) {
   return
 }

@@ -1,0 +1,27 @@
+{
+  "revision": "region-portability-1",
+  "modified": [
+    "checks/main.tf",
+    "config/inputs.yaml",
+    "config/platform-landing-zone.tfvars",
+    "docs/CHANGE-SUMMARY.md",
+    "docs/CUSTOMER-GUIDE-HUB-SPOKE-AZUREDEVOPS.docx",
+    "docs/CUSTOMER-INSTRUCTIONS.md",
+    "docs/FILE-CHANGES.md",
+    "docs/PUBLICATION-STATUS.md",
+    "docs/VALIDATION.md",
+    "overlays/tests/hub_spoke_nva.tftest.hcl",
+    "PACKAGE-MANIFEST.json",
+    "README.md",
+    "Start-CustomerBootstrap.ps1",
+    "START-HERE.md"
+  ],
+  "added": [
+    "checks/region-selection.tf",
+    "docs/REGION-SELECTION.md",
+    "overlays/tests/policy_identity_selection.tftest.hcl",
+    "REGION-VALIDATION.json",
+    "tests/Test-RegionSelection.ps1"
+  ],
+  "removed": []
+}

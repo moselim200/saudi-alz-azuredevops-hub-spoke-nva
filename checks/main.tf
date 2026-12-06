@@ -62,7 +62,7 @@ locals {
   profile_errors = compact([
     var.connectivity_type == "hub_and_spoke_vnet" && length(var.virtual_hubs) == 0 && var.virtual_wan_settings == null ? "" : "Use the hub-spoke topology without vWAN maps",
     length(var.starter_locations) == 1 && var.starter_locations[0] == "saudiarabiaeast" ? "" : "This reviewed profile uses Saudi Arabia East only",
-    !var.management_resources_enabled && var.management_group_settings.location == "uaenorth" ? "" : "Retain the reviewed monitoring reduction and UAE policy identity location",
+    !var.management_resources_enabled ? "" : "Retain the reviewed monitoring reduction",
     try(var.management_group_settings.policy_default_values.private_dns_zone_region == "$${starter_location_01}" && var.management_group_settings.policy_default_values.resource_group_location == "$${starter_location_01}", false) ? "" : "Policy-created resources must retain Saudi starter-location replacements",
     try(!tobool(var.hub_virtual_networks.primary.enabled_resources.firewall), false) ? "" : "Azure Firewall must remain disabled in the NVA-ready profile",
     try(!tobool(var.custom_replacements.names.primary_private_dns_resolver_enabled) && tobool(var.custom_replacements.names.primary_private_dns_zones_enabled), false) ? "" : "Keep Resolver disabled and Private DNS zones enabled",
