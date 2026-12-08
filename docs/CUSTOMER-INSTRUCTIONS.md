@@ -21,6 +21,31 @@ Hub/spoke groundwork creates a hub VNet, NVA subnet, Bastion/private DNS and use
 
 ## 1. Prerequisites
 
+### Install and verify Git (Windows)
+
+Git is required on the workstation running the bootstrap, including when this package is downloaded as a ZIP and when the target is Azure DevOps. The bootstrap uses Git and Terraform downloads Git-sourced child modules. Downloading the ZIP does not install Git. GitHub Desktop, GitHub CLI (gh) and Azure CLI are not substitutes for the git executable.
+
+Install through your approved software process or, where permitted:
+
+```powershell
+winget install --id Git.Git --exact --source winget
+if ($LASTEXITCODE -ne 0) { throw "Git installation failed." }
+```
+
+Alternatively use https://git-scm.com/downloads/win and select
+**Git from the command line and also from 3rd-party software** for PATH.
+
+After installing Git, close and reopen PowerShell 7 and any VS Code or Windows Terminal windows used for bootstrap so they inherit the updated PATH. Run the verification commands in the same user account and terminal that will run Start-CustomerBootstrap.ps1. Expect an executable path and a version such as git version 2.x.y.windows.z. Stop if Git cannot be found or returns an error; do not start bootstrap until it works.
+
+```powershell
+Get-Command git -CommandType Application -ErrorAction Stop | Select-Object Source
+git --version
+if ($LASTEXITCODE -ne 0) { throw "Git verification failed." }
+```
+
+Allow organization-approved HTTPS access to the package's upstream Git repositories, including github.com, even for Azure DevOps deployments. Use the approved proxy/corporate CA configuration where required; never disable TLS certificate verification. This local Git prerequisite is separate from GitHub/Azure DevOps permissions and PAT requirements; do not put tokens in Git URLs or documentation.
+
+
 Windows x64 and PowerShell 7.4+ (use pwsh), Git and Azure CLI on PATH. Install ALZ 7.1.5 and powershell-yaml from PSGallery. Terraform 1.14.9 must be available BEFORE the custom launcher; it performs offline fmt/profile checks before the normal bootstrap download. Network access to Microsoft, Terraform registries/HashiCorp releases and public source repositories is still needed even though customer source control is Azure DevOps.
 Assume familiarity with Azure DevOps project/repository/Pipeline prerequisites. Follow https://azure.github.io/Azure-Landing-Zones/accelerator/1_prerequisites/azuredevops/
 Review Azure tenant/subscription permissions using https://azure.github.io/Azure-Landing-Zones/accelerator/1_prerequisites/platform-subscriptions/ . Approve management-group creation/subscription placement and bootstrap role assignments; do not reuse occupied subscriptions without a state-aware design.

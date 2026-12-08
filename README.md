@@ -1,3 +1,7 @@
+## Git prerequisite before bootstrap
+
+Install Git on the bootstrap workstation and verify it is on PATH, even when downloading this package as a ZIP. Follow [Git installation and verification](docs/GIT-PREREQUISITE.md) before the customer setup steps below.
+
 ## Download and choose regions
 
 Use **Code → Download ZIP** on this repository, extract the archive, and work from its extracted root. The ZIP is the complete package; no release, alternate repository or additional package download is required.

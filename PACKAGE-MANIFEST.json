@@ -80,5 +80,12 @@
     "validation": "REGION-VALIDATION.json; older reports are historical evidence",
     "existing_deployment": "explicit migration and plan review required; no automatic move",
     "publication_date": "2026-12-06"
+  },
+  "git_prerequisite_documentation_revision": {
+    "date": "2026-12-07",
+    "status": "Published in place on the existing public repository main branch",
+    "scope": "Git installation, PATH, verification, network and troubleshooting instructions",
+    "runtime_changes": false,
+    "publication_date": "2026-12-08"
   }
 }

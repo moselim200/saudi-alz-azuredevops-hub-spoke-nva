@@ -1,3 +1,5 @@
+Before bootstrap, [install Git and verify it is on PATH](docs/GIT-PREREQUISITE.md) in the same PowerShell session used for deployment. Downloading this package as a ZIP does not remove this prerequisite.
+
 > **Region-portability revision:** Bootstrap and policy identity regions are now
 > independent customer inputs. UAE North is only the retained default.
 > Read [region selection and existing-state cautions](docs/REGION-SELECTION.md)
