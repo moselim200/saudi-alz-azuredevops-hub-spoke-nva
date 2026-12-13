@@ -1,3 +1,5 @@
+Complete [Azure DevOps platform prerequisites](AZURE-DEVOPS-PREREQUISITES.md) before bootstrap. Keep the existing Git/tool, Azure and regional checks.
+
 > **Region-portability revision:** Bootstrap and policy identity regions are now
 > independent customer inputs. UAE North is only the retained default.
 > Read [region selection and existing-state cautions](REGION-SELECTION.md)

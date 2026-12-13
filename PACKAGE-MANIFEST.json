@@ -87,5 +87,14 @@
     "scope": "Git installation, PATH, verification, network and troubleshooting instructions",
     "runtime_changes": false,
     "publication_date": "2026-12-08"
+  },
+  "platform_prerequisites_documentation_revision": {
+    "date": "2026-12-13",
+    "platform": "Azure DevOps",
+    "status": "Published in place on the existing public repository main branch",
+    "runtime_changes": false,
+    "guide": "docs/AZURE-DEVOPS-PREREQUISITES.md",
+    "formatting_revision": "r2: bold configuration, permission tables, labeled hyperlinks and heading pagination",
+    "publication_date": "2026-12-13"
   }
 }

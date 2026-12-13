@@ -1,3 +1,11 @@
+## Where to run the commands
+
+Execution location: Run the full Terraform installation block in the same PowerShell 7 session. For this Azure DevOps guide, first change to the extracted package root: the download block uses $PWD to create its .tools folder. Reuse an existing verified Terraform 1.14.9 executable by setting $terraform to its absolute path. Before running .\Start-CustomerBootstrap.ps1, change to the extracted package root containing that script (not config, docs or output), and pass the verified executable through -TerraformPath.
+
+## Azure DevOps platform prerequisites
+
+Before bootstrap, complete [Azure DevOps prerequisites](docs/AZURE-DEVOPS-PREREQUISITES.md), including platform access, two PATs, self-hosted execution, federation and approval controls. This supplements the existing Git/tool instructions; it does not replace them. Published in place on this repository's main branch on 13 December 2026.
+
 ## Git prerequisite before bootstrap
 
 Install Git on the bootstrap workstation and verify it is on PATH, even when downloading this package as a ZIP. Follow [Git installation and verification](docs/GIT-PREREQUISITE.md) before the customer setup steps below.

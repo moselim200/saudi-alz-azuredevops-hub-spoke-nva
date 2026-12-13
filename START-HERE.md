@@ -1,3 +1,5 @@
+Complete [Azure DevOps platform prerequisites](docs/AZURE-DEVOPS-PREREQUISITES.md) before bootstrap. Keep the existing Git/tool, Azure and regional checks.
+
 Before bootstrap, [install Git and verify it is on PATH](docs/GIT-PREREQUISITE.md) in the same PowerShell session used for deployment. Downloading this package as a ZIP does not remove this prerequisite.
 
 > **Region-portability revision:** Bootstrap and policy identity regions are now
